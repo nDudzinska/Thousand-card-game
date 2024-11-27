@@ -37,5 +37,15 @@ class Deck:
                         sorted_list.append(deck_card)
         self._deck = sorted_list
 
+    def take_cards(self, cards):
+        for card in cards:
+            self._deck.append(card)
+
+    def give_cards(self, amount, destination_deck, card_index=0):
+        cards = []
+        for i in range(amount):
+            cards.append(self._deck.pop(card_index))
+        destination_deck.take_cards(cards)
+
     def __str__(self):
-        return str([str(card) for card in self.deck()])
+        return ''.join(([f'{self.deck().index(card) + 1}. ' + str(card) for card in self.deck()]))

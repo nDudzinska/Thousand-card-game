@@ -19,7 +19,11 @@ SYMBOL = {
     'King': 'K',
     'Queen': 'Q',
     'Jack': 'J',
-    'Nines': '9'
+    'Nines': '9',
+    'Diamonds': '\u2666',
+    'Hearts': '\u2665',
+    'Spades': '\u2660',
+    'Clubs': '\u2663'
 }
 
 class Card:
@@ -42,4 +46,4 @@ class Card:
 
     def __str__(self):
         # return 1* f'┌───────────┐  ' + f'\n│{SYMBOL[self.figure()]}          │' + 2*'\n│           │' + f'\n│     \u2660     │' + 2*'\n│           │' + f'\n│          {SYMBOL[self.figure()]}│\n' + 1* f'└───────────┘  '
-        return f'[{self.color()} {self.figure()}]'
+        return f'[{SYMBOL[self.color()]} {SYMBOL[self.figure()]}]\n'
