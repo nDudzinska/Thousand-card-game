@@ -1,4 +1,16 @@
 from deck import Deck
+from card import Card
+
+COLORS = ['Diamonds',
+            'Hearts',
+            'Spades',
+            'Clubs']
+
+TRUMP_POINTS = {'Diamonds': 40,
+                'Hearts': 60,
+                'Spades': 80,
+                'Clubs': 100
+                }
 
 class Player:
     def __init__(self, name):
@@ -7,7 +19,7 @@ class Player:
 
         self._points = 0
         self._bid_points = None
-        # self._max_bid_points = self.max_bid_points()
+        self._max_bid_points = 120
 
     def name(self):
         return self._name
@@ -18,14 +30,24 @@ class Player:
     def bid_points(self):
         return self.bid_points
 
-    # def max_bid_points():
-    #     initial_points = 120
+    def max_bid_points(self):
+        return self._max_bid_points
+
+    def count_max_bid_points(self):
+        for color in COLORS:
+            # override __eq__ func in card class
+            if (color, "Queen") in self.deck().deck() and (color, "King") in self.deck().deck():
+                self._max_bid_points += TRUMP_POINTS[color]
 
     def points(self):
         return self._points
 
     def bid_points(self):
         return self._bid_points
+
+    # abstract methods
+    def bidding(self, min_points, did_pass):
+        return self.bid_points()
 
     def __str__(self):
         return self.name()

@@ -93,3 +93,38 @@ class Game:
         self.deck().give_cards(2, self.packet2())
 
         self.sort_players_cards()
+
+    # will change this later to maybe json file or something
+    def bidding_txt(self, code):
+        player = self.cur_player()
+        players_points = self.cur_player().bid_points()
+        if code == 0:
+            print(f'{player} has bidded {players_points} points')
+        elif code == 1:
+            print(f'{player} passed')
+        elif code == 2:
+            print(f'{player} won bidding')
+
+    # task: implement bidding in players classes
+    def bidding(self):
+        current_points = 0
+        while True:
+            # did_pass flag informs if next player can pass or has to bid
+            self.cur_player().bidding(current_points, self.did_pass())
+            if self.cur_player().bid_points() == 1:
+                self._pass = 1
+                break
+            else:
+                current_points = self.cur_player().bid_points()
+                self.bidding_txt(0)
+            self.change_current_player()
+
+        self.bidding_txt(1)
+
+        self.change_current_player()
+        # last bidding from player who won
+        self.cur_player().bidding(current_points, self.did_pass())
+        self._won_bidding = self.cur_player()
+
+        self.bidding_txt(0)
+        self.bidding_txt(2)

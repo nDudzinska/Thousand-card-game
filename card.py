@@ -44,6 +44,18 @@ class Card:
     def value(self):
         return MELDS_POINTS[self.color()]
 
+    def __eq__(self, value: object) -> bool:
+        if value.card() == self.card():
+            return True
+        else:
+            return False
+
+    def __eq__(self, value: tuple) -> bool:
+        if value == self.card():
+            return True
+        else:
+            return False
+
     def __str__(self):
         # return 1* f'┌───────────┐  ' + f'\n│{SYMBOL[self.figure()]}          │' + 2*'\n│           │' + f'\n│     \u2660     │' + 2*'\n│           │' + f'\n│          {SYMBOL[self.figure()]}│\n' + 1* f'└───────────┘  '
         return f'[{SYMBOL[self.color()]} {SYMBOL[self.figure()]}]\n'
