@@ -14,6 +14,19 @@ COLORS = ['Diamonds',
             'Spades',
             'Clubs']
 
+SYMBOL = {
+    'Ace': 'A',
+    'Tens': '10',
+    'King': 'K',
+    'Queen': 'Q',
+    'Jack': 'J',
+    'Nines': '9',
+    'Diamonds': '\u2666',
+    'Hearts': '\u2665',
+    'Spades': '\u2660',
+    'Clubs': '\u2663'
+}
+
 class Deck:
     def __init__(self):
         self._deck = []
@@ -47,5 +60,21 @@ class Deck:
             cards.append(self._deck.pop(card_index))
         destination_deck.take_cards(cards)
 
+    # def __str__(self):
+    #     return ''.join(([f'{self.deck().index(card) + 1}. ' + str(card) for card in self.deck()]))
+
     def __str__(self):
-        return ''.join(([f'{self.deck().index(card) + 1}. ' + str(card) for card in self.deck()]))
+
+        """Display all the cards in the cards list."""
+
+        rows = ['\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.
+
+        for card in self.deck():
+            rows[0] += ' ___ '  # Print the top line of the card.
+
+            rank, suit = card.card()
+            rows[1] += '|{} |'.format(SYMBOL[rank].ljust(2))
+            rows[2] += '| {}|'.format(SYMBOL[suit]) if SYMBOL[suit] == '10' else '| {} |'.format(SYMBOL[suit])
+            rows[3] += '|_{}|'.format(SYMBOL[rank].rjust(2, '_'))
+
+        return ''.join(rows)

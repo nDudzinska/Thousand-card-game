@@ -15,7 +15,7 @@ class Game:
 
         self._discard_pile = Deck()
 
-        self._cur_player = None
+        self._current_player = None
         self._won_bidding = None
 
         self._played_card1 = None
@@ -46,8 +46,8 @@ class Game:
     def discard_pile(self):
         return self._discard_pile
 
-    def cur_player(self):
-        return self._cur_player
+    def current_player(self)-> Player:
+        return self._current_player
 
     def won_bidding(self):
         return self._won_bidding
@@ -72,10 +72,10 @@ class Game:
 
     # game metods
     def choose_who_starts(self):
-        self._cur_player = choice([self.player1(), self.player2()])
+        self._current_player = choice([self.player1(), self.player2()])
 
     def change_current_player(self):
-        self._cur_player = self.player1() if self.cur_player() == self.player2() else self._cur_player = self.player2()
+        self._current_player = self.player1() if self.current_player() == self.player2() else self.player2()
 
     def sort_players_cards(self):
         self.player1().deck().sort_deck()
@@ -96,8 +96,8 @@ class Game:
 
     # will change this later to maybe json file or something
     def bidding_txt(self, code):
-        player = self.cur_player()
-        players_points = self.cur_player().bid_points()
+        player = self.current_player()
+        players_points = self.current_player().bid_points()
         if code == 0:
             print(f'{player} has bidded {players_points} points')
         elif code == 1:
@@ -110,12 +110,12 @@ class Game:
         current_points = 0
         while True:
             # did_pass flag informs if next player can pass or has to bid
-            self.cur_player().bidding(current_points, self.did_pass())
-            if self.cur_player().bid_points() == 1:
+            self.current_player().bidding(current_points, self.did_pass())
+            if self.current_player().bid_points() == 1:
                 self._pass = 1
                 break
             else:
-                current_points = self.cur_player().bid_points()
+                current_points = self.current_player().bid_points()
                 self.bidding_txt(0)
             self.change_current_player()
 
@@ -123,8 +123,24 @@ class Game:
 
         self.change_current_player()
         # last bidding from player who won
-        self.cur_player().bidding(current_points, self.did_pass())
-        self._won_bidding = self.cur_player()
+        self.current_player().bidding(current_points, self.did_pass())
+        self._won_bidding = self.current_player()
 
         self.bidding_txt(0)
         self.bidding_txt(2)
+
+    def get_packet(self):
+        # maybe i can shorten it
+        packet = self.current_player().choose_packet()
+        if packet == 1:
+            chosen_packet = self.packet1()
+            dismissed_packet = self.packet2()
+        else:
+            chosen_packet = self.packet1()
+            dismissed_packet = self.packet2()
+
+        chosen_packet.give_cards(2, self.current_player().deck())
+        dismissed_packet.give_cards(2, self.discard_pile())
+
+    def discard_cards(self):
+        pass

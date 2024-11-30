@@ -47,3 +47,9 @@ class User(Player):
             self.check_if_correct(points, min_points, did_pass)
 
         return self.bid_points()
+
+    def choose_packet(self):
+        packet = 0
+        while packet != '1' and packet != '2':
+            packet = input(f"Choose musik, write 1 or 2:\n")
+        return int(packet)
