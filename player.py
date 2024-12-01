@@ -1,16 +1,7 @@
 from deck import Deck
 from card import Card
+from data import COLORS, TRUMP_POINTS
 
-COLORS = ['Diamonds',
-            'Hearts',
-            'Spades',
-            'Clubs']
-
-TRUMP_POINTS = {'Diamonds': 40,
-                'Hearts': 60,
-                'Spades': 80,
-                'Clubs': 100
-                }
 
 class Player:
     def __init__(self, name):
@@ -32,6 +23,13 @@ class Player:
 
     def max_bid_points(self):
         return self._max_bid_points
+
+    def trumps(self):
+        availible_trumps = []
+        for color in COLORS:
+            if (color, "Queen") in self.deck().deck() and (color, "King") in self.deck().deck():
+                availible_trumps.append(color)
+        return availible_trumps
 
     def count_max_bid_points(self):
         for color in COLORS:

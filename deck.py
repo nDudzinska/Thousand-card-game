@@ -1,41 +1,27 @@
 from card import Card
 from random import shuffle
+from data import FIGURES, COLORS, SYMBOL
 
-FIGURES = ['Ace',
-          'Tens',
-          'King',
-          'Queen',
-          'Jack',
-          'Nines']
-
-
-COLORS = ['Diamonds',
-            'Hearts',
-            'Spades',
-            'Clubs']
-
-SYMBOL = {
-    'Ace': 'A',
-    'Tens': '10',
-    'King': 'K',
-    'Queen': 'Q',
-    'Jack': 'J',
-    'Nines': '9',
-    'Diamonds': '\u2666',
-    'Hearts': '\u2665',
-    'Spades': '\u2660',
-    'Clubs': '\u2663'
-}
 
 class Deck:
-    def __init__(self):
-        self._deck = []
+    def __init__(self, deck=None):
+        if deck:
+            self._deck = deck
+        else:
+            self._deck = []
+
 
     def deck(self):
         return self._deck
 
     def create_full_deck(self):
         self._deck = [Card(color, figure) for color in COLORS for figure in FIGURES]
+
+    def deck_clear(self):
+        self._deck = []
+
+    def deck_len(self):
+        return len(self.deck())
 
     def shuffle_deck(self):
         shuffle(self._deck)
@@ -73,8 +59,8 @@ class Deck:
             rows[0] += ' ___ '  # Print the top line of the card.
 
             rank, suit = card.card()
-            rows[1] += '|{} |'.format(SYMBOL[rank].ljust(2))
+            rows[1] += '|{}  |'.format(SYMBOL[rank].ljust(2))
             rows[2] += '| {}|'.format(SYMBOL[suit]) if SYMBOL[suit] == '10' else '| {} |'.format(SYMBOL[suit])
-            rows[3] += '|_{}|'.format(SYMBOL[rank].rjust(2, '_'))
+            rows[3] += '|__{}|'.format(SYMBOL[rank].rjust(2, '_'))
 
         return ''.join(rows)

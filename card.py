@@ -1,30 +1,5 @@
 # will consider storing colors and figures in enum
-POINTS = {'Ace': 11,
-          'Tens': 10,
-          'King': 4,
-          'Queen': 3,
-          'Jack': 2,
-          'Nines': 0
-          }
-
-MELDS_POINTS = {'Diamonds': 40,
-                'Hearts': 60,
-                'Spades': 80,
-                'Clubs': 100
-                }
-
-SYMBOL = {
-    'Ace': 'A',
-    'Tens': '10',
-    'King': 'K',
-    'Queen': 'Q',
-    'Jack': 'J',
-    'Nines': '9',
-    'Diamonds': '\u2666',
-    'Hearts': '\u2665',
-    'Spades': '\u2660',
-    'Clubs': '\u2663'
-}
+from data import POINTS, TRUMP_POINTS, SYMBOL
 
 class Card:
     def __init__(self, color, figure):
@@ -42,7 +17,10 @@ class Card:
         return self._figure
 
     def value(self):
-        return MELDS_POINTS[self.color()]
+        return POINTS[self.figure()]
+
+    def trump_value(self):
+        return TRUMP_POINTS[self.color()]
 
     def __eq__(self, value: object) -> bool:
         if value.card() == self.card():
@@ -58,4 +36,14 @@ class Card:
 
     def __str__(self):
         # return 1* f'┌───────────┐  ' + f'\n│{SYMBOL[self.figure()]}          │' + 2*'\n│           │' + f'\n│     \u2660     │' + 2*'\n│           │' + f'\n│          {SYMBOL[self.figure()]}│\n' + 1* f'└───────────┘  '
-        return f'[{SYMBOL[self.color()]} {SYMBOL[self.figure()]}]\n'
+        # return f'[{SYMBOL[self.color()]} {SYMBOL[self.figure()]}]\n'
+
+        rows = ['\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.
+
+        rows[0] += ' ___ '  # the top line of the card.
+
+        rows[1] += '|{}  |'.format(SYMBOL[self.color()].ljust(2))
+        rows[2] += '| {}|'.format(SYMBOL[self.figure()]) if SYMBOL[self.figure()] == '10' else '| {} |'.format(SYMBOL[self.figure()])
+        rows[3] += '|__{}|'.format(SYMBOL[self.color()].rjust(2, '_'))
+
+        return ''.join(rows)

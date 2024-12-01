@@ -143,4 +143,78 @@ class Game:
         dismissed_packet.give_cards(2, self.discard_pile())
 
     def discard_cards(self):
-        pass
+        for _ in range(2):
+            card_idx = self.current_player().discard_card()
+            self.current_player().deck().give_cards(1, self.discard_pile(), card_idx)
+
+    def play_cards(self):
+        self._played_card1 = None
+        self._played_card2 = None
+
+        self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+        self._color = self.played_card1().color()
+
+
+        self.change_current_player()
+        self._played_card2 = self.current_player().get_second_card(self.color(), self.discard_pile())
+
+        print(Deck([self.played_card1(), self.played_card2()]))
+
+    def trump_points_1(self):
+        points1 = self.played_card1().value()
+        points2 = self.played_card2().value()
+
+        if self.trump() in self.played_card2().card():
+            self.current_player()._points += points1 + points2
+        else:
+            self.change_current_player()
+            self.current_player()._points += points1 + points2
+
+    def color_points_1(self):
+        points1 = self.played_card1().value()
+        points2 = self.played_card2().value()
+
+        if self.color() in self.played_card2().card():
+            self.current_player()._points += points1 + points2
+        else:
+            self.change_current_player()
+            self.current_player()._points += points1 + points2
+
+    def color_points_2(self):
+        points1 = self.played_card1().value()
+        points2 = self.played_card2().value()
+
+        if points2 > points1:
+            self.current_player()._points += points1 + points2
+        else:
+            self.change_current_player()
+            self.current_player()._points += points1 + points2
+
+    def points(self):
+        cards = (self.played_card1(), self.played_card2())
+        atu_amount = 0
+        color_amount = 0
+
+        if self.trump() is not None:
+            for card in cards:
+                if self.trump() == card.color():
+                    atu_amount += 1
+
+            if atu_amount == 2:
+                self.color_points_2()
+                return self.won()
+
+            elif atu_amount == 1:
+                self.trump_points_1()
+                return self.won()
+
+        for card in cards:
+            if self.color == card.color():
+                color_amount += 1
+
+        if color_amount == 2:
+            self.color_points_2()
+        else:
+            self.color_points_1()
+
+        return self.won()

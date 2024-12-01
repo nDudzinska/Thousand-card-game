@@ -1,4 +1,5 @@
 from player import Player
+from deck import Deck
 
 class User(Player):
     def __init__(self, name):
@@ -53,3 +54,87 @@ class User(Player):
         while packet != '1' and packet != '2':
             packet = input(f"Choose musik, write 1 or 2:\n")
         return int(packet)
+
+    def discard_card(self):
+        amount = self.deck().deck_len()
+        index = 0
+        print(self.deck())
+        while index < 1 or index > amount:
+            index = int(input(f"Choose card that you want to discard (write number from 1 to {amount}):\n"))
+
+        card_idx = index
+        return card_idx - 1
+
+    # play cards
+    def get_first_card(self, trump, discard_pile: Deck):
+        # will move printing cards and deck somewhere else later
+        print(self.deck())
+        availible_trumps = self.trumps()
+        cards_amount = self.deck().deck_len()
+        while True:
+            # maybe ill add ascii check to not trow player out of the game with exception
+            card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
+            if card_index > 1 or card_index <= cards_amount:
+                break
+            else:
+                print("Write number in range:\n")
+
+        card = self.deck().deck()[card_index-1]
+        self.deck().give_cards(1, discard_pile, card_index-1)
+
+        if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
+            print(card)
+            return card, card.color()
+        else:
+            print(card)
+            return card, None
+
+    def get_second_card(self,
+                        color,
+                        discard_pile):
+        # dodać upewnienie się ze jest w kolorze w drugim sprawdzeniu
+        print(self.deck())
+        cards_amount = self.deck().deck_len()
+        availible_cards = Deck()
+        for card in self.deck().deck():
+            if card.color() == color:
+                availible_cards.take_cards([card])
+
+        if availible_cards.deck_len() != 0:
+            print(f"availible cards:\n{availible_cards}")
+            temp_deck = availible_cards
+        else:
+            print(f"availible cards:\n{self.deck()}")
+            temp_deck = self.deck()
+
+
+        cards_amount = temp_deck.deck_len()
+
+        while True:
+            card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
+            if card_index > 1 or card_index <= cards_amount:
+                break
+            else:
+                print("Write number in range:\n")
+
+        card = temp_deck.deck()[card_index-1]
+        card_index = self.deck().deck().index(card)
+        self.deck().give_cards(1, discard_pile, card_index)
+
+
+        # for card_in_deck in self.deck().deck():
+        #     # dać enuma na kolor i będzie mozna __eq__ zrobic lepsze
+        #     if card_in_deck.color() == color:
+        #         is_color = 1
+        # if is_color == 1:
+        #     if card.color() != color:
+        #         while True:
+        #             card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
+        #             if card_index > 1 or card_index <= cards_amount:
+        #                 break
+        #             else:
+        #                 print("Write number in range:\n")
+        #         card = self.deck().deck()[card_index-1]
+        # self.deck().give_cards(1, discard_pile, card_index-1)
+
+        return card
