@@ -43,6 +43,14 @@ class Player:
     def bid_points(self):
         return self._bid_points
 
+    def available_cards(self, color):
+        availible_cards = Deck()
+
+        for card in self.deck().deck():
+            if card.color() == color:
+                availible_cards.take_cards([card])
+        return availible_cards
+
     # abstract methods
     def bidding(self, min_points, did_pass):
         return self.bid_points()

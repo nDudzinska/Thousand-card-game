@@ -92,16 +92,12 @@ class User(Player):
     def get_second_card(self,
                         color,
                         discard_pile):
-        availible_cards = Deck()
+        available_cards = self.available_cards(color)
 
-        for card in self.deck().deck():
-            if card.color() == color:
-                availible_cards.take_cards([card])
-
-        if availible_cards.deck_len() != 0:
+        if available_cards.deck_len() != 0:
             print(f"all cards:\n{self.deck()}")
-            print(f"availible cards:\n{availible_cards}")
-            temp_deck = availible_cards
+            print(f"availible cards:\n{available_cards}")
+            temp_deck = available_cards
         else:
             print(f"availible cards:\n{self.deck()}")
             temp_deck = self.deck()
