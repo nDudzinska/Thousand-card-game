@@ -53,14 +53,15 @@ class Deck:
 
         """Display all the cards in the cards list."""
 
-        rows = ['\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.
+        rows = ['\n', '\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.
 
-        for card in self.deck():
-            rows[0] += ' ___ '  # Print the top line of the card.
+        for i, card in enumerate(self.deck()):
+            rows[0] += f'{i+1}.   '
+            rows[1] += ' ___ '  # Print the top line of the card.
 
             rank, suit = card.card()
-            rows[1] += '|{}  |'.format(SYMBOL[rank].ljust(2))
-            rows[2] += '| {}|'.format(SYMBOL[suit]) if SYMBOL[suit] == '10' else '| {} |'.format(SYMBOL[suit])
-            rows[3] += '|__{}|'.format(SYMBOL[rank].rjust(2, '_'))
+            rows[2] += '|{}  |'.format(SYMBOL[rank].ljust(2))
+            rows[3] += '| {}|'.format(SYMBOL[suit]) if SYMBOL[suit] == '10' else '| {} |'.format(SYMBOL[suit])
+            rows[4] += '|__{}|'.format(SYMBOL[rank].rjust(2, '_'))
 
         return ''.join(rows)

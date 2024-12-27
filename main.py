@@ -1,5 +1,6 @@
 from user import User
 from game import Game
+import data
 
 def main(player1, player2):
     game = Game(player1, player2)
@@ -14,13 +15,15 @@ def main(player1, player2):
     game.discard_cards()
     # print(game.current_player().deck())
     for i in range(10):
-        print(game.current_player())
+        print(f"-------------\nROUND {i+1}\n-------------")
+        print(f"\n{game.current_player()}'s turn")
+        print(f"current trump: {game.trump()} {data.SYMBOL[game.trump()]}")
         game.play_cards()
-        game.points()
-        print(game.player1())
+        print(f"won player: {game.points()}")
 
+        print(f"points of: {game.player1()}")
         print(game.player1().points())
-        print(game.player2())
+        print(f"points of: {game.player2()}")
         print(game.player2().points())
 
     return

@@ -164,11 +164,13 @@ class Game:
         points1 = self.played_card1().value()
         points2 = self.played_card2().value()
 
-        if self.trump() in self.played_card2().card():
+        if self.trump() == self.played_card2().color():
             self.current_player()._points += points1 + points2
         else:
             self.change_current_player()
             self.current_player()._points += points1 + points2
+        self._won = self.current_player()
+
 
     def color_points_1(self):
         points1 = self.played_card1().value()
@@ -179,6 +181,7 @@ class Game:
         else:
             self.change_current_player()
             self.current_player()._points += points1 + points2
+        self._won = self.current_player()
 
     def color_points_2(self):
         points1 = self.played_card1().value()
@@ -189,22 +192,23 @@ class Game:
         else:
             self.change_current_player()
             self.current_player()._points += points1 + points2
+        self._won = self.current_player()
 
     def points(self):
         cards = (self.played_card1(), self.played_card2())
-        atu_amount = 0
+        trump_amount = 0
         color_amount = 0
 
         if self.trump() is not None:
             for card in cards:
                 if self.trump() == card.color():
-                    atu_amount += 1
+                    trump_amount += 1
 
-            if atu_amount == 2:
+            if trump_amount == 2:
                 self.color_points_2()
                 return self.won()
 
-            elif atu_amount == 1:
+            elif trump_amount == 1:
                 self.trump_points_1()
                 return self.won()
 

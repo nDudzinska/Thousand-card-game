@@ -16,7 +16,8 @@ SYMBOL = {
     'Diamonds': '\033[31m\u2666\033[00m',
     'Hearts': '\033[31m\u2665\033[00m',
     'Spades': '\033[00m\u2660\033[00m',
-    'Clubs': '\033[00m\u2663\033[00m'
+    'Clubs': '\033[00m\u2663\033[00m',
+    None: ''
 }
 
 COLORS = ['Diamonds',
