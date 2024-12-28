@@ -213,7 +213,7 @@ class Game:
                 return self.won()
 
         for card in cards:
-            if self.color == card.color():
+            if self.color() == card.color():
                 color_amount += 1
 
         if color_amount == 2:
