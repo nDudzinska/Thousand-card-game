@@ -74,7 +74,7 @@ class User(Player):
         while True:
             # maybe ill add ascii check to not throw player out of the game with exception
             card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
-            if card_index > 1 or card_index <= cards_amount:
+            if card_index >= 1 and card_index <= cards_amount:
                 break
             else:
                 print("Write number in range:\n")
@@ -107,7 +107,7 @@ class User(Player):
 
         while True:
             card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
-            if card_index > 1 or card_index <= cards_amount:
+            if card_index >= 1 and card_index <= cards_amount:
                 break
             else:
                 print("Write number in range:\n")

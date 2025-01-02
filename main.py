@@ -1,6 +1,7 @@
 from user import User
 from game import Game
-import data
+from bot import Bot
+import constants
 
 def main(player1, player2):
     game = Game(player1, player2)
@@ -17,7 +18,7 @@ def main(player1, player2):
     for i in range(10):
         print(f"-------------\nROUND {i+1}\n-------------")
         print(f"\n{game.current_player()}'s turn")
-        print(f"current trump: {game.trump()} {data.SYMBOL[game.trump()]}")
+        print(f"current trump: {game.trump()} {constants.SYMBOL[game.trump()]}")
         game.play_cards()
         print(f"won player: {game.points()}")
 
@@ -31,6 +32,7 @@ def main(player1, player2):
 
 if __name__ == "__main__":
     player1 = User("1")
-    player2 = User("2")
+    # player2 = User("2")
+    player2 = Bot()
 
     main(player1, player2)

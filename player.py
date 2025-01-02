@@ -1,6 +1,6 @@
 from deck import Deck
 from card import Card
-from data import COLORS, TRUMP_POINTS
+from constants import COLORS, TRUMP_POINTS
 
 
 class Player:

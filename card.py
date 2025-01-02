@@ -1,5 +1,5 @@
 # will consider storing colors and figures in enum
-from data import POINTS, TRUMP_POINTS, SYMBOL
+from constants import POINTS, TRUMP_POINTS, SYMBOL
 
 class Card:
     def __init__(self, color, figure):

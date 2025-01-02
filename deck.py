@@ -1,6 +1,6 @@
 from card import Card
 from random import shuffle
-from data import FIGURES, COLORS, SYMBOL
+from constants import FIGURES, COLORS, SYMBOL
 
 
 class Deck:
