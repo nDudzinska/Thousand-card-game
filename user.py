@@ -1,5 +1,7 @@
 from player import Player
 from deck import Deck
+from constants import TRUMP_POINTS
+
 
 class User(Player):
     def __init__(self, name):
@@ -12,27 +14,27 @@ class User(Player):
 
         if points == 1:
             if min_points == 0:
-                print("You can't pass since you are the first to bid")
+                print("\033[31mYou can't pass since you are the first to bid\033[00m")
                 return
             if did_pass:
-                print("You can't pass when an enemy ended bidding")
+                print("\033[31mYou can't pass when an enemy ended bidding\033[00m")
                 return
             self._bid_points = points
             return
         else:
             if points:
                 if points < 100:
-                    print(f'to low number, min: {100 + addicion}')
+                    print(f'\033[31mto low number, min: {100 + addicion}\033[00m')
                     return
                 elif points-addicion < min_points:
-                    print(f'to low number, min:{min(min_points + addicion, self.max_bid_points())}')
+                    print(f'\033[31mto low number, min:{min(min_points + addicion, self.max_bid_points())}\033[00m')
                     return
                 elif points > self.max_bid_points():
                     # zmienić na max_user_points tu i niżej
-                    print(f'too high number, max:{self.max_bid_points()}')
+                    print(f'\033[31mtoo high number, max:{self.max_bid_points()}\033[00m')
                     return
                 elif points % 10 != 0:
-                    print('number must be devidable by 10')
+                    print('\033[31mnumber must be devidable by 10\033[00m')
                     return
 
         self._bid_points = points
@@ -41,11 +43,19 @@ class User(Player):
     def bidding(self, min_points, did_pass):
         # idk why for now
         self._bid_points = None
+        if min_points >= 100 and not did_pass:
+            user_min_points = min_points + 10
+        else:
+            user_min_points = min_points
 
         while self.bid_points() is None:
-            print(f"current minimum is {max(100, min_points)} points your top limit is {self.max_bid_points()}")
-            points = int(input(f'Enter points that you want to bid or 1 to pass:\n'))
-            self.check_if_correct(points, min_points, did_pass)
+            print(f"current minimum is \033[33m{max(100, user_min_points)}\033[00m points your top limit is \033[33m{self.max_bid_points()}\033[00m")
+            points = input(f'Enter \033[36mpoints\033[00m that you want to bid \033[36m{"or 1 to pass" if not did_pass else ""}\033[00m:\n')
+            if points.isnumeric():
+            # points = int(input(f'Enter points that you want to bid {"or 1 to pass" if not did_pass else ""}:\n'))
+                self.check_if_correct(int(points), min_points, did_pass)
+            else:
+                print("\033[31mValue must be number\033[00m")
 
         return self.bid_points()
 
@@ -59,8 +69,12 @@ class User(Player):
         amount = self.deck().deck_len()
         index = 0
         print(self.deck())
-        while index < 1 or index > amount:
-            index = int(input(f"Choose card that you want to discard (write number from 1 to {amount}):\n"))
+        while (index < 1 or index > amount):
+            new_index = (input(f"Choose card that you want to discard (write number from 1 to {amount}):\n"))
+            if new_index.isnumeric():
+                index = int(new_index)
+            else:
+                print("\033[31mValue must be number\033[00m")
 
         card_idx = index
         return card_idx - 1
@@ -73,24 +87,30 @@ class User(Player):
         cards_amount = self.deck().deck_len()
         while True:
             # maybe ill add ascii check to not throw player out of the game with exception
-            card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
+            card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
+            if not card_index.isnumeric():
+                print("\033[31mValue must be number\033[00m")
+                continue
+            card_index = int(card_index)
             if card_index >= 1 and card_index <= cards_amount:
                 break
             else:
-                print("Write number in range:\n")
+                print("\033[31mWrite number in range!\033[00m")
 
         card = self.deck().deck()[card_index-1]
         self.deck().give_cards(1, discard_pile, card_index-1)
 
         if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
-            print(card)
+            # print(card)
+            self._points += TRUMP_POINTS[card.color()]
             return card, card.color()
         else:
-            print(card)
+            # print(card)
             return card, trump
 
     def get_second_card(self,
                         color,
+                        figure,
                         discard_pile):
         available_cards = self.available_cards(color)
 
@@ -102,11 +122,14 @@ class User(Player):
             print(f"availible cards:\n{self.deck()}")
             temp_deck = self.deck()
 
-
         cards_amount = temp_deck.deck_len()
 
         while True:
-            card_index = int(input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n"))
+            card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
+            if not card_index.isnumeric():
+                print("\033[31mValue must be number\033[00m")
+                continue
+            card_index = int(card_index)
             if card_index >= 1 and card_index <= cards_amount:
                 break
             else:
@@ -116,3 +139,5 @@ class User(Player):
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
         return card
+
+# move part of play 1 and 2 to other method

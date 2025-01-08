@@ -1,9 +1,8 @@
 from player import Player
-from random import choice
 from deck import Deck
-from constants import TRUMP_POINTS, POINTS, COLORS, FIGURES
-
+from constants import TRUMP_POINTS, POINTS, COLORS
 from random import randint, choice
+
 
 class Bot(Player):
     def __init__(self, name='Bot'):
@@ -11,6 +10,9 @@ class Bot(Player):
         self.deck_tracker = Deck()
         self.deck_tracker.create_full_deck()
         self.trash_can = Deck()
+
+    def count_color_in_deck(self, color):
+        return self.deck().deck().count(color)
 
     def trump_points(self):
         points = 0
@@ -23,7 +25,7 @@ class Bot(Player):
         points = 0
         deck = self.deck().deck()
         for color in COLORS:
-            amount = deck.count(color)
+            amount = self.count_color_in_deck(color)
             if amount == 6:
                 points += 30
             elif amount == 5 and (color, 'Ace') in deck:
@@ -35,7 +37,6 @@ class Bot(Player):
             elif amount == 2 and (color, 'Ace') in deck:
                 points += 10
         return points
-
 
     def check(self):
         for card in self.deck().deck():
@@ -63,33 +64,63 @@ class Bot(Player):
 
     def discard_card(self):
         self.check()
-        return randint(0, len(self.deck().deck()))
-        # tych co ma najmniej i najgorsze najpewniej nwm jsdhf
+        for color in COLORS:
+            amount = self.count_color_in_deck(color)
+            if amount == 6 or amount == 5:
+                continue
+            if amount == 1 and (color, 'Ace') not in self.deck().deck():
+                av_cards = self.available_cards(color)
+                print(av_cards[0])
+                return self.deck().deck().index(av_cards[0])
+
+        card = randint(0, len(self.deck().deck())-1)
+        print(self.deck().deck()[card])
+        return card
+
+    def get_highest_value(self, cards):
+        sorted_cards = sorted(cards, key=lambda x: x.value(), reverse=True)
+        return sorted_cards[0]
+
+    def get_lowest_value(self, cards):
+        sorted_cards = sorted(cards, key=lambda x: x.value(), reverse=False)
+        return sorted_cards[0]
 
     def get_first_card(self, trump, discard_pile: Deck):
-        card = choice(self.deck().deck())
+        # print(self.deck())
+        # add choosing trumps if availiable
+        availible_trumps = self.trumps()
+        card = self.get_highest_value(self.deck().deck())
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
 
-        # if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
-        #     print(card)
-        #     return card, card.color()
-        # else:
-        print(card)
-        return card, trump
+        if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
+            print(card)
+            self._points += TRUMP_POINTS[card.color()]
+            return card, card.color()
+        else:
+        # print(card)
+            return card, trump
 
     def get_second_card(self,
                         color,
+                        figure,
                         discard_pile: Deck):
         available_cards = self.available_cards(color)
+        i = 0
 
         if available_cards.deck_len() != 0:
             temp_deck = available_cards
         else:
             temp_deck = self.deck()
+            i = 1
 
+        if i == 1:
+            card = self.get_lowest_value(temp_deck.deck())
+        else:
+            card = self.get_highest_value(temp_deck.deck())
+            if POINTS[card.figure()] < POINTS[figure]:
+                card = self.get_lowest_value(temp_deck.deck())
 
-        card = choice(temp_deck.deck())
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
         return card

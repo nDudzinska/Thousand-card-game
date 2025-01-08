@@ -1,6 +1,7 @@
 from deck import Deck
 from player import Player
 from random import choice
+import time
 
 
 class Game:
@@ -23,6 +24,7 @@ class Game:
 
         # flags
         self._color = None
+        self._figure = None
         self._trump = None
         self._won = None
         self._pass = None
@@ -60,6 +62,9 @@ class Game:
 
     def color(self):
         return self._color
+
+    def figure(self):
+        return self._figure
 
     def trump(self):
         return self._trump
@@ -99,11 +104,11 @@ class Game:
         player = self.current_player()
         players_points = self.current_player().bid_points()
         if code == 0:
-            print(f'{player} has bidded {players_points} points')
+            print(f'\n\033[35m{player}\033[00m has bidded \033[35m{players_points}\033[00m points')
         elif code == 1:
-            print(f'{player} passed')
+            print(f'\n\033[35m{player} passed\033[00m')
         elif code == 2:
-            print(f'{player} won bidding')
+            print(f'\n\033[35m{player}\033[00m won bidding')
 
     # task: implement bidding in players classes
     def bidding(self):
@@ -153,11 +158,17 @@ class Game:
 
         self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
         self._color = self.played_card1().color()
+        self._figure = self.played_card1().figure()
 
+        print("Table:")
+        print(self.played_card1())
+        time.sleep(1)
 
         self.change_current_player()
-        self._played_card2 = self.current_player().get_second_card(self.color(), self.discard_pile())
+        print(f"{self.current_player()}'s turn")
+        self._played_card2 = self.current_player().get_second_card(self.color(), self.figure(), self.discard_pile())
 
+        print("Table:")
         print(Deck([self.played_card1(), self.played_card2()]))
 
     def trump_points_1(self):

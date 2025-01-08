@@ -22,6 +22,11 @@ class Player:
         return self.bid_points
 
     def max_bid_points(self):
+        trump_points = 0
+        availible_trumps = self.trumps()
+        for trump in availible_trumps:
+            trump_points += TRUMP_POINTS[trump]
+        self._max_bid_points = 120 + trump_points
         return self._max_bid_points
 
     def trumps(self):
