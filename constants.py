@@ -21,9 +21,9 @@ SYMBOL = {
 }
 
 COLORS = ['Diamonds',
+            'Clubs',
             'Hearts',
-            'Spades',
-            'Clubs']
+            'Spades']
 
 FIGURES = ['Ace',
           'Tens',
