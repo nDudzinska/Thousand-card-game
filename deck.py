@@ -66,6 +66,10 @@ class Deck:
               card_index -> int
         pops card from this deck and gives it to given deck
         """
+        # maybe change card_index to list
+        if amount > self.deck_len() or amount < 0:
+            raise ValueError()
+
         cards = []
         for i in range(amount):
             cards.append(self._deck.pop(card_index))

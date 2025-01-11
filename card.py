@@ -20,12 +20,16 @@ class Card:
         """
         returns value of card -> int
         """
+        if self.figure() not in POINTS:
+            return 0
         return POINTS[self.figure()]
 
     def trump_value(self):
         """
         returns value of trump card with cards color -> int
         """
+        if self.color() not in TRUMP_POINTS:
+            return 0
         return TRUMP_POINTS[self.color()]
 
     def __eq__(self, value: object) -> bool:
