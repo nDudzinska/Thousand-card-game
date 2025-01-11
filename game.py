@@ -3,6 +3,8 @@ from player import Player
 from random import choice
 import time
 
+from constants import FIGURES
+
 
 class Game:
     def __init__(self, player1: Player, player2: Player):
@@ -77,16 +79,32 @@ class Game:
 
     # game metods
     def choose_who_starts(self):
+        """
+        chooses randomly which player starts
+        """
         self._current_player = choice([self.player1(), self.player2()])
 
     def change_current_player(self):
+        """
+        changes current player
+        """
         self._current_player = self.player1() if self.current_player() == self.player2() else self.player2()
 
     def sort_players_cards(self):
+        """
+        sorts players cards by color and values
+        """
         self.player1().deck().sort_deck()
         self.player2().deck().sort_deck()
 
     def prepare_game(self):
+        """
+        sets up game
+        1. chooses who starts
+        2. creates and shuffles deck
+        3. gives cards to players and to packets
+        4. sorts cards
+        """
         self.choose_who_starts()
         self.deck().create_full_deck()
         self.deck().shuffle_deck()
@@ -101,6 +119,9 @@ class Game:
 
     # will change this later to maybe json file or something
     def bidding_txt(self, code):
+        """
+        prompts for bigging
+        """
         player = self.current_player()
         players_points = self.current_player().bid_points()
         if code == 0:
@@ -112,6 +133,9 @@ class Game:
 
     # task: implement bidding in players classes
     def bidding(self):
+        """
+        bidding
+        """
         current_points = 0
         while True:
             # did_pass flag informs if next player can pass or has to bid
@@ -157,6 +181,11 @@ class Game:
         self._played_card2 = None
 
         self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+
+        if self._played_card1 == 'h':
+            print(self.help()[0])
+            self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+
         self._color = self.played_card1().color()
         self._figure = self.played_card1().figure()
 
@@ -167,6 +196,10 @@ class Game:
         self.change_current_player()
         print(f"{self.current_player()}'s turn")
         self._played_card2 = self.current_player().get_second_card(self.color(), self.figure(), self.discard_pile())
+
+        if self._played_card2 == 'h':
+            print(self.help(color=self.color(), trump=self.trump(), given_figure=self.figure())[0])
+            self._played_card2 = self.current_player().get_second_card(self.color(), self.figure(), self.discard_pile())
 
         print("Table:")
         print(Deck([self.played_card1(), self.played_card2()]))
@@ -233,3 +266,4 @@ class Game:
             self.color_points_1()
 
         return self.won()
+

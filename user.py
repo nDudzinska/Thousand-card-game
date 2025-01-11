@@ -88,6 +88,11 @@ class User(Player):
         while True:
             # maybe ill add ascii check to not throw player out of the game with exception
             card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
+
+            if card_index == 'h':
+                print('heelp')
+                return card_index, trump
+
             if not card_index.isnumeric():
                 print("\033[31mValue must be number\033[00m")
                 continue
@@ -112,7 +117,7 @@ class User(Player):
                         color,
                         figure,
                         discard_pile):
-        available_cards = self.available_cards(color)
+        available_cards = self.deck().available_cards(color)
 
         if available_cards.deck_len() != 0:
             print(f"all cards:\n{self.deck()}")
@@ -126,6 +131,11 @@ class User(Player):
 
         while True:
             card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
+
+            if card_index == 'h':
+                print('heelp')
+                return card_index
+
             if not card_index.isnumeric():
                 print("\033[31mValue must be number\033[00m")
                 continue
