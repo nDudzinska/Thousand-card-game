@@ -134,7 +134,8 @@ class Game:
     # task: implement bidding in players classes
     def bidding(self):
         """
-        bidding
+        get points from players until one of them passes
+        sets won_bidding flag to player who won
         """
         current_points = 0
         while True:
@@ -159,30 +160,35 @@ class Game:
         self.bidding_txt(2)
 
     def get_packet(self):
-        # maybe i can shorten it
+        """
+        get packet number from player who won bidding
+        adds cards from packet to player's deck
+        adds dissmissed cards to discard_pile
+        """
         packet = self.current_player().choose_packet()
-        if packet == 1:
-            chosen_packet = self.packet1()
-            dismissed_packet = self.packet2()
-        else:
-            chosen_packet = self.packet1()
-            dismissed_packet = self.packet2()
+        chosen_packet = self.packet1() if packet == 1 else self.packet2()
+        dismissed_packet = self.packet2() if packet == 1 else self.packet1()
 
         chosen_packet.give_cards(2, self.current_player().deck())
         dismissed_packet.give_cards(2, self.discard_pile())
 
     def discard_cards(self):
+        """
+        get's indexes of cards to discard
+        adds them to discard_pile
+        pops them from players deck
+        """
         for _ in range(2):
             card_idx = self.current_player().discard_card()
             self.current_player().deck().give_cards(1, self.discard_pile(), card_idx)
 
     def play_cards(self):
+        # rozbić
+        """
+        gets cards from players and displayes them
+        """
         self._played_card1 = None
         self._played_card2 = None
-
-        # print('---------------------')
-        # print(self.current_player().deck())
-        # print('---------------------')
 
         self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
 
@@ -196,16 +202,16 @@ class Game:
         self.change_current_player()
         print(f"{self.current_player()}'s turn")
 
-        # print('---------------------')
-        # print(self.current_player().deck())
-        # print('---------------------')
-
         self._played_card2 = self.current_player().get_second_card(self.trump(), self.color(), self.figure(), self.discard_pile())
 
         print("Table:")
         print(Deck([self.played_card1(), self.played_card2()]))
 
     def trump_points_1(self):
+        """
+        counts points for each player
+        when there is one trump card in played cards
+        """
         points1 = self.played_card1().value()
         points2 = self.played_card2().value()
 
@@ -218,6 +224,10 @@ class Game:
 
 
     def color_points_1(self):
+        """
+        counts points for each player
+        when theres only one card of given color in played cards
+        """
         points1 = self.played_card1().value()
         points2 = self.played_card2().value()
 
@@ -229,6 +239,10 @@ class Game:
         self._won = self.current_player()
 
     def color_points_2(self):
+        """
+        counts points for each player
+        when there are two cards of the same color in played cards
+        """
         points1 = self.played_card1().value()
         points2 = self.played_card2().value()
 
@@ -240,6 +254,11 @@ class Game:
         self._won = self.current_player()
 
     def points(self):
+        # add bidding points
+        """
+        counts points for each player based on cards they played
+        returns player who won
+        """
         cards = (self.played_card1(), self.played_card2())
         trump_amount = 0
         color_amount = 0
@@ -267,4 +286,3 @@ class Game:
             self.color_points_1()
 
         return self.won()
-

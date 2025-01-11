@@ -8,6 +8,9 @@ class User(Player):
         super().__init__(name)
 
     def check_if_correct(self, points, min_points, did_pass):
+        """
+        checks if players input is correct if not informs player about mistake
+        """
         addicion = 0
         if not did_pass:
             addicion = 10
@@ -41,7 +44,11 @@ class User(Player):
         return
 
     def bidding(self, min_points, did_pass):
-        # idk why for now
+        """
+        gets from player points that they want to bid
+        checks if input is correct
+        returns bidded points -> int
+        """
         self._bid_points = None
         if min_points >= 100 and not did_pass:
             user_min_points = min_points + 10
@@ -60,12 +67,20 @@ class User(Player):
         return self.bid_points()
 
     def choose_packet(self):
+        """
+        gets from player which packet they chooses
+        returns packet number -> int
+        """
         packet = 0
         while packet != '1' and packet != '2':
             packet = input(f"Choose musik, write 1 or 2:\n")
         return int(packet)
 
     def discard_card(self):
+        """
+        gets from player card that they want to discard
+        returns card index -> int
+        """
         amount = self.deck().deck_len()
         index = 0
         print(self.deck())
@@ -81,17 +96,19 @@ class User(Player):
 
     # play cards
     def get_first_card(self, trump, discard_pile: Deck):
+        """
+        gets from player card that they want to play with
+        checks if correct
+        checks if given card is a trump card
+        returns card -> Card
+                trump color -> string
+        """
         # will move printing cards and deck somewhere else later
         print(self.deck())
         availible_trumps = self.trumps()
         cards_amount = self.deck().deck_len()
         while True:
-            # maybe ill add ascii check to not throw player out of the game with exception
             card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
-
-            if card_index == 'h':
-                print('heelp')
-                return card_index, trump
 
             if not card_index.isnumeric():
                 print("\033[31mValue must be number\033[00m")
@@ -118,6 +135,11 @@ class User(Player):
                         color,
                         figure,
                         discard_pile):
+        """
+        gets from player card that they want to play with
+        checks if correct
+        returns card -> Card
+        """
         available_cards = self.deck().available_cards(color)
 
         if available_cards.deck_len() != 0:
