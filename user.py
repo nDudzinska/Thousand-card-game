@@ -114,6 +114,7 @@ class User(Player):
             return card, trump
 
     def get_second_card(self,
+                        trump,
                         color,
                         figure,
                         discard_pile):

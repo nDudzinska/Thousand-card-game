@@ -180,11 +180,11 @@ class Game:
         self._played_card1 = None
         self._played_card2 = None
 
-        self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+        # print('---------------------')
+        # print(self.current_player().deck())
+        # print('---------------------')
 
-        if self._played_card1 == 'h':
-            print(self.help()[0])
-            self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+        self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
 
         self._color = self.played_card1().color()
         self._figure = self.played_card1().figure()
@@ -195,11 +195,12 @@ class Game:
 
         self.change_current_player()
         print(f"{self.current_player()}'s turn")
-        self._played_card2 = self.current_player().get_second_card(self.color(), self.figure(), self.discard_pile())
 
-        if self._played_card2 == 'h':
-            print(self.help(color=self.color(), trump=self.trump(), given_figure=self.figure())[0])
-            self._played_card2 = self.current_player().get_second_card(self.color(), self.figure(), self.discard_pile())
+        # print('---------------------')
+        # print(self.current_player().deck())
+        # print('---------------------')
+
+        self._played_card2 = self.current_player().get_second_card(self.trump(), self.color(), self.figure(), self.discard_pile())
 
         print("Table:")
         print(Deck([self.played_card1(), self.played_card2()]))

@@ -14,7 +14,11 @@ class Bot(Player):
         counts cards in given color in deck
         returns number -> int
         """
-        return self.deck().deck().count(color)
+        i = 0
+        for card in self.deck().deck():
+            if card.color() == color:
+                i += 1
+        return i
 
     def trump_points(self):
         """
@@ -40,11 +44,13 @@ class Bot(Player):
                 points += 30
             elif amount == 5 and (color, 'Ace') in deck:
                 points += 30
-            elif amount == 4 and (color, 'Ace') in deck and (color, 'Tens') in deck:
+            elif amount == 4 and ((color, 'Ace') in deck) or ((color, 'Tens') in deck):
                 points += 30
-            elif amount == 3 and (color, 'Ace') in deck and (color, 'Tens') in deck and (color, 'King') in deck:
+            elif amount == 3 and ((color, 'Ace') in deck) and ((color, 'Tens') in deck) and (color, 'King') in deck:
                 points += 30
-            elif amount == 2 and (color, 'Ace') in deck:
+            elif amount == 2 and (color, 'Ace') in deck and (color, 'Tens') in deck:
+                points += 20
+            elif amount == 1 and (color, 'Ace') in deck:
                 points += 10
         return points
 
@@ -59,13 +65,17 @@ class Bot(Player):
         self.max_bid_points()
         points = self.trump_points() + self.possible_points()
         if points < 100:
-            if min_points == 0:
+            if min_points == 0 or did_pass:
                 self._bid_points = 100
             else:
                 self._bid_points = 1
         else:
-            if min_points >= points:
+            if min_points >= points and not did_pass:
                 self._bid_points = 1
+            elif min_points >= points and did_pass:
+                self._bid_points = min_points
+            elif min_points == points:
+                self._bid_points = points
             else:
                 self._bid_points = points
         return self._bid_points
@@ -94,7 +104,6 @@ class Bot(Player):
         returns card -> Card
                 trump -> string
         """
-        # add choosing trumps if availiable
         availible_trumps = self.trumps()
         card = self.deck().get_highest_value()
         card_index = self.deck().deck().index(card)
@@ -108,6 +117,7 @@ class Bot(Player):
             return card, trump
 
     def get_second_card(self,
+                        trump,
                         color,
                         figure,
                         discard_pile: Deck):
@@ -118,8 +128,9 @@ class Bot(Player):
         chooses best posible card to play
         returns card -> Card
         """
-        # available_cards = self.available_cards(color)
+        # add choosing trumps if it matches
         available_cards = self.deck().available_cards(color)
+        trump_cards = Deck()
         i = 0
 
         if available_cards.deck_len() != 0:
@@ -127,6 +138,10 @@ class Bot(Player):
         else:
             temp_deck = self.deck()
             i = 1
+            if trump:
+                trump_cards = self.deck().available_cards(trump)
+            if trump_cards.deck() != []:
+                temp_deck = trump_cards
 
         if i == 1:
             card = temp_deck.get_lowest_value()
