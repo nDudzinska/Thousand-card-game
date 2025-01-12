@@ -139,10 +139,10 @@ class User(Player):
 
         if available_cards.deck_len() != 0:
             print(f"all cards:\n{self.deck()}")
-            print(f"availible cards:\n{available_cards}")
+            print(f"available cards:\n{available_cards}")
             temp_deck = available_cards
         else:
-            print(f"availible cards:\n{self.deck()}")
+            print(f"available cards:\n{self.deck()}")
             temp_deck = self.deck()
 
         cards_amount = temp_deck.deck_len()

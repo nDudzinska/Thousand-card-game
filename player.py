@@ -27,8 +27,8 @@ class Player:
         returns number of points -> int
         """
         trump_points = 0
-        availible_trumps = self.trumps()
-        for trump in availible_trumps:
+        available_trumps = self.trumps()
+        for trump in available_trumps:
             trump_points += TRUMP_POINTS[trump]
         self._max_bid_points = 120 + trump_points
         return self._max_bid_points

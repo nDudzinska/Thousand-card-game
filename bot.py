@@ -104,12 +104,12 @@ class Bot(Player):
         returns card -> Card
                 trump -> string
         """
-        availible_trumps = self.trumps()
+        available_trumps = self.trumps()
         card = self.deck().get_highest_value()
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
 
-        if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
+        if (card.color() in available_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
             self._points += TRUMP_POINTS[card.color()]
             return card, card.color()
         else:
