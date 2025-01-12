@@ -18,7 +18,7 @@ class Player:
         return self._deck
 
     def bid_points(self):
-        return self.bid_points
+        return self._bid_points
 
     def max_bid_points(self):
         """
@@ -44,25 +44,6 @@ class Player:
 
     def points(self):
         return self._points
-
-    def bid_points(self):
-        return self._bid_points
-
-    # abstract methods
-    def bidding(self, min_points, did_pass):
-        return self.bid_points()
-
-    def choose_packet(self):
-        pass
-
-    def discard_card(self):
-        pass
-
-    def get_first_card(self):
-        pass
-
-    def get_second_card(self):
-        pass
 
     def __str__(self):
         return self.name()

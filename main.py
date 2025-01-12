@@ -4,15 +4,14 @@ from bot import Bot
 import constants
 import os
 import time
-
-from card import Card
 from deck import Deck
+
 
 def main():
     os.system('clear')
     print("\033[33m-------------\n1000 GAME\n-------------\033[00m\n")
     name = ''
-    while(name == ''):
+    while (name == ''):
         name = input("write your name:\n")
 
     player1 = User(name)
@@ -75,8 +74,7 @@ def main():
     print(f"points of: \033[35m{game.player2()}\033[00m")
     print(f"\033[33m{game.player2().points()}\033[00m")
 
-
-    while(True):
+    while (True):
         i = input("\nwrite 1 to play again 2 to exit:\n")
         if i == '1':
             break
@@ -84,8 +82,8 @@ def main():
             return 1
     return 0
 
+
 if __name__ == "__main__":
     outcome = 0
-    while(outcome == 0):
+    while (outcome == 0):
         outcome = main()
-

@@ -47,7 +47,7 @@ class Game:
     def discard_pile(self):
         return self._discard_pile
 
-    def current_player(self)-> Player:
+    def current_player(self) -> Player:
         return self._current_player
 
     def won_bidding(self):
@@ -219,7 +219,6 @@ class Game:
             self.current_player()._points += points1 + points2
         self._won = self.current_player()
         return self.won()
-
 
     def color_points_1(self):
         """

@@ -32,8 +32,8 @@ class Card:
             return 0
         return TRUMP_POINTS[self.color()]
 
-    def __eq__(self, value: object) -> bool:
-        return value.card() == self.card()
+    # def __eq__(self, value: object) -> bool:
+    #     return value.card() == self.card()
 
     def __eq__(self, value: tuple) -> bool:
         return value == self.card()

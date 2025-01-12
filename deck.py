@@ -10,7 +10,6 @@ class Deck:
         else:
             self._deck = []
 
-
     def deck(self):
         return self._deck
 

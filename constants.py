@@ -21,16 +21,16 @@ SYMBOL = {
 }
 
 COLORS = ['Diamonds',
-            'Clubs',
-            'Hearts',
-            'Spades']
+          'Clubs',
+          'Hearts',
+          'Spades']
 
 FIGURES = ['Ace',
-          'Tens',
-          'King',
-          'Queen',
-          'Jack',
-          'Nines']
+           'Tens',
+           'King',
+           'Queen',
+           'Jack',
+           'Nines']
 
 TRUMP_POINTS = {'Diamonds': 40,
                 'Hearts': 60,
