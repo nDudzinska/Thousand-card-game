@@ -49,6 +49,7 @@ def main():
         print(game.played_card1())
         print(f"\033[33m-------------\033[00m\n")
         print(f"\033[35m{game.current_player()}\033[00m's turn")
+        print(f"\033[36mcurrent trump:\033[00m {game.trump()} {constants.SYMBOL[game.trump()]}")
 
         time.sleep(1)
 
