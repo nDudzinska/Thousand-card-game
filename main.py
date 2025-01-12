@@ -5,6 +5,8 @@ import constants
 import os
 import time
 
+from card import Card
+from deck import Deck
 
 def main(player1, player2):
     game = Game(player1, player2)
@@ -24,7 +26,14 @@ def main(player1, player2):
         print(f"\033[36m-------------\nROUND {i+1}\n-------------\033[00m")
         print(f"\n\033[35m{game.current_player()}\033[00m's turn")
         print(f"current trump: {game.trump()} {constants.SYMBOL[game.trump()]}")
-        game.play_cards()
+        # game.play_cards()
+        game.play_first_card()
+        print("Table:")
+        print(game.played_card1())
+        print(f"{game.current_player()}'s turn")
+        game.play_second_card()
+        print("Table:")
+        print(Deck([game.played_card1(), game.played_card2()]))
         # time.sleep(1)
         # os.system('clear')
         print(f"won player: {game.points()}")
@@ -41,6 +50,7 @@ if __name__ == "__main__":
     player1 = User("1")
     # player2 = User("2")
     player2 = Bot()
+    player1 = Bot('Bocik')
 
     main(player1, player2)
 
