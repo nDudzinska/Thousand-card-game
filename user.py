@@ -73,7 +73,7 @@ class User(Player):
         """
         packet = 0
         while packet != '1' and packet != '2':
-            packet = input(f"Choose musik, write 1 or 2:\n")
+            packet = input(f"Choose \033[36mpacket\033[00m, write \033[36m1\033[00m or \033[36m2\033[00m:\n")
         return int(packet)
 
     def discard_card(self):
@@ -85,7 +85,7 @@ class User(Player):
         index = 0
         print(self.deck())
         while (index < 1 or index > amount):
-            new_index = (input(f"Choose card that you want to discard (write number from 1 to {amount}):\n"))
+            new_index = (input(f"Choose \033[36mcard\033[00m that you want to \033[36mdiscard\033[00m (write number from \033[36m1\033[00m to \033[36m{amount}\033[00m):\n"))
             if new_index.isnumeric():
                 index = int(new_index)
             else:
@@ -108,7 +108,7 @@ class User(Player):
         available_trumps = self.trumps()
         cards_amount = self.deck().deck_len()
         while True:
-            card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
+            card_index = input(f"Choose \033[36mcard\033[00m that you want to \033[36mplay\033[00m. (write \033[36m1\033[00m - \033[36m{cards_amount}\033[00m):\n")
 
             if not card_index.isnumeric():
                 print("\033[31mValue must be number\033[00m")
@@ -151,11 +151,7 @@ class User(Player):
         cards_amount = temp_deck.deck_len()
 
         while True:
-            card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
-
-            if card_index == 'h':
-                print('heelp')
-                return card_index
+            card_index = input(f"Choose \033[36mcard\033[00m that you want to \033[36mplay\033[00m. (write \033[36m1\033[00m - \033[36m{cards_amount}\033[00m):\n")
 
             if not card_index.isnumeric():
                 print("\033[31mValue must be number\033[00m")
@@ -164,7 +160,7 @@ class User(Player):
             if card_index >= 1 and card_index <= cards_amount:
                 break
             else:
-                print("Write number in range:\n")
+                print("\033[31mWrite number in range:\033[00m\n")
 
         card = temp_deck.deck()[card_index-1]
         card_index = self.deck().deck().index(card)

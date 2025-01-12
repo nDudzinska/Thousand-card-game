@@ -129,7 +129,7 @@ class Game:
         elif code == 1:
             print(f'\n\033[35m{player} passed\033[00m')
         elif code == 2:
-            print(f'\n\033[35m{player}\033[00m won bidding')
+            print(f'\n\033[35m{player}\033[00m won bidding\n')
 
     # task: implement bidding in players classes
     def bidding(self):
