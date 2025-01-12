@@ -11,9 +11,9 @@ class User(Player):
         """
         checks if players input is correct if not informs player about mistake
         """
-        addicion = 0
+        addition = 0
         if not did_pass:
-            addicion = 10
+            addition = 10
 
         if points == 1:
             if min_points == 0:
@@ -27,10 +27,10 @@ class User(Player):
         else:
             if points:
                 if points < 100:
-                    print(f'\033[31mto low number, min: {100 + addicion}\033[00m')
+                    print(f'\033[31mto low number, min: {100 + addition}\033[00m')
                     return
-                elif points-addicion < min_points:
-                    print(f'\033[31mto low number, min:{min(min_points + addicion, self.max_bid_points())}\033[00m')
+                elif points-addition < min_points:
+                    print(f'\033[31mto low number, min:{min(min_points + addition, self.max_bid_points())}\033[00m')
                     return
                 elif points > self.max_bid_points():
                     # zmienić na max_user_points tu i niżej
@@ -105,7 +105,7 @@ class User(Player):
         """
         # will move printing cards and deck somewhere else later
         print(self.deck())
-        availible_trumps = self.trumps()
+        available_trumps = self.trumps()
         cards_amount = self.deck().deck_len()
         while True:
             card_index = input(f"Choose card that you want to play. (write 1 - {cards_amount}):\n")
@@ -122,12 +122,10 @@ class User(Player):
         card = self.deck().deck()[card_index-1]
         self.deck().give_cards(1, discard_pile, card_index-1)
 
-        if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
-            # print(card)
+        if (card.color() in available_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
             self._points += TRUMP_POINTS[card.color()]
             return card, card.color()
         else:
-            # print(card)
             return card, trump
 
     def get_second_card(self,

@@ -49,18 +49,6 @@ class Player:
     def bid_points(self):
         return self._bid_points
 
-    # def available_cards(self, color):
-    #     """
-    #     takes color -> string
-    #     retruns Deck object with available cards in given color -> Deck
-    #     """
-    #     available_cards = Deck()
-
-    #     for card in self.deck().deck():
-    #         if card.color() == color:
-    #             available_cards.take_cards([card])
-    #     return available_cards
-
     # abstract methods
     def bidding(self, min_points, did_pass):
         return self.bid_points()

@@ -15,19 +15,15 @@ def main(player1, player2):
     game.sort_players_cards()
     print("\033[33m-------------\n1000 GAME\n-------------\033[00m")
     print("YOUR HAND:")
-    # print(game.current_player().deck())
     print(game.player1().deck())
     game.bidding()
     game.get_packet()
     game.sort_players_cards()
-    # print(game.current_player().deck())
     game.discard_cards()
-    # print(game.current_player().deck())
     for i in range(10):
         print(f"\033[36m-------------\nROUND {i+1}\n-------------\033[00m")
         print(f"\n\033[35m{game.current_player()}\033[00m's turn")
         print(f"current trump: {game.trump()} {constants.SYMBOL[game.trump()]}")
-        # game.play_cards()
         game.play_first_card()
         print("Table:")
         print(game.played_card1())
@@ -52,23 +48,11 @@ def main(player1, player2):
 
     return
 
-
 if __name__ == "__main__":
+    # add while loop
     player1 = User("1")
     # player2 = User("2")
     player2 = Bot()
-    player1 = Bot('Bocik')
+    # player1 = Bot('Bocik')
 
     main(player1, player2)
-
-    # game = Game(player1, player2)
-    # game.prepare_game()
-    # game.sort_players_cards()
-    # print(game.current_player())
-    # print(game.current_player().deck())
-    # game.change_current_player()
-    # print(game.current_player())
-    # print(game.current_player().deck())
-    # card, i = game.help(color='Diamonds')
-    # print(card)
-    # print(i)
