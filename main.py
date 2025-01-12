@@ -8,12 +8,19 @@ import time
 from card import Card
 from deck import Deck
 
-def main(player1, player2):
+def main():
     os.system('clear')
+    print("\033[33m-------------\n1000 GAME\n-------------\033[00m\n")
+    name = ''
+    while(name == ''):
+        name = input("write your name:\n")
+
+    player1 = User(name)
+    player2 = Bot()
+
     game = Game(player1, player2)
     game.prepare_game()
     game.sort_players_cards()
-    print("\033[33m-------------\n1000 GAME\n-------------\033[00m\n")
     print("YOUR HAND:")
     print(game.player1().deck())
     print("\033[35m-------------\nBIDDING\n-------------\033[00m")
@@ -50,30 +57,34 @@ def main(player1, player2):
         print(Deck([game.played_card1(), game.played_card2()]))
         print(f"\033[33m-------------\033[00m\n")
 
-        # time.sleep(1)
-        # os.system('clear')
         time.sleep(1)
 
-        print(f"won player: \033[35m{game.points()}\033[00m")
+        print(f"won player: \033[35m{game.points()}\033[00m\n")
         print(f"points of: \033[35m{game.player1()}\033[00m")
         print(f"\033[33m{game.player1().points()}\033[00m")
         print(f"points of: \033[35m{game.player2()}\033[00m")
         print(f"\033[33m{game.player2().points()}\033[00m")
-        # time.sleep(2)
-        # os.system('clear')
-    print(f"won game: {game.end_of_game_points()}")
-    print(f"points of: {game.player1()}")
-    print(game.player1().points())
-    print(f"points of: {game.player2()}")
-    print(game.player2().points())
+    time.sleep(2)
+    os.system('clear')
+    print(f"\033[35m-------------\n-------------\033[00m")
+    print(f"won: \033[33m{game.end_of_game_points()}\033[00m")
+    print(f"\033[35m-------------\n-------------\033[00m\n")
+    print(f"points of: \033[35m{game.player1()}\033[00m")
+    print(f"\033[33m{game.player1().points()}\033[00m\n")
+    print(f"points of: \033[35m{game.player2()}\033[00m")
+    print(f"\033[33m{game.player2().points()}\033[00m")
 
-    return
+
+    while(True):
+        i = input("\nwrite 1 to play again 2 to exit:\n")
+        if i == '1':
+            break
+        elif i == '2':
+            return 1
+    return 0
 
 if __name__ == "__main__":
-    # add while loop
-    player1 = User("1")
-    # player2 = User("2")
-    player2 = Bot()
-    # player1 = Bot('Bocik')
+    outcome = 0
+    while(outcome == 0):
+        outcome = main()
 
-    main(player1, player2)

@@ -42,7 +42,6 @@ class Deck:
         """
         sorts cards in the deck by color and values
         """
-        # will change to lambda expression sort later
         sorted_list = []
         for i in COLORS:
             for j in FIGURES:
@@ -66,7 +65,6 @@ class Deck:
               card_index -> int
         pops card from this deck and gives it to given deck
         """
-        # maybe change card_index to list
         if amount > self.deck_len() or amount < 0:
             raise ValueError()
 
@@ -75,8 +73,6 @@ class Deck:
             cards.append(self._deck.pop(card_index))
         destination_deck.take_cards(cards)
 
-    # def __str__(self):
-    #     return ''.join(([f'{self.deck().index(card) + 1}. ' + str(card) for card in self.deck()]))
     def available_cards(self, color):
         """
         takes color -> string

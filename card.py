@@ -1,4 +1,3 @@
-# will consider storing colors and figures in enum
 from constants import POINTS, TRUMP_POINTS, SYMBOL
 
 class Card:
@@ -45,9 +44,6 @@ class Card:
             return False
 
     def __str__(self):
-        # return 1* f'┌───────────┐  ' + f'\n│{SYMBOL[self.figure()]}          │' + 2*'\n│           │' + f'\n│     \u2660     │' + 2*'\n│           │' + f'\n│          {SYMBOL[self.figure()]}│\n' + 1* f'└───────────┘  '
-        # return f'[{SYMBOL[self.color()]} {SYMBOL[self.figure()]}]\n'
-
         rows = ['\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.
 
         rows[0] += ' ___ '  # the top line of the card.

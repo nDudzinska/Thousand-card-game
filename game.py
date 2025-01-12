@@ -117,7 +117,6 @@ class Game:
 
         self.sort_players_cards()
 
-    # will change this later to maybe json file or something
     def bidding_txt(self, code):
         """
         prompts for bigging
@@ -131,7 +130,6 @@ class Game:
         elif code == 2:
             print(f'\n\033[35m{player}\033[00m won bidding\n')
 
-    # task: implement bidding in players classes
     def bidding(self):
         """
         get points from players until one of them passes

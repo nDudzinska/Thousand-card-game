@@ -33,7 +33,6 @@ class User(Player):
                     print(f'\033[31mto low number, min:{min(min_points + addition, self.max_bid_points())}\033[00m')
                     return
                 elif points > self.max_bid_points():
-                    # zmienić na max_user_points tu i niżej
                     print(f'\033[31mtoo high number, max:{self.max_bid_points()}\033[00m')
                     return
                 elif points % 10 != 0:
@@ -59,7 +58,6 @@ class User(Player):
             print(f"current minimum is \033[33m{max(100, user_min_points)}\033[00m points your top limit is \033[33m{self.max_bid_points()}\033[00m")
             points = input(f'Enter \033[36mpoints\033[00m that you want to bid \033[36m{"or 1 to pass" if not did_pass else ""}\033[00m:\n')
             if points.isnumeric():
-            # points = int(input(f'Enter points that you want to bid {"or 1 to pass" if not did_pass else ""}:\n'))
                 self.check_if_correct(int(points), min_points, did_pass)
             else:
                 print("\033[31mValue must be number\033[00m")
@@ -103,7 +101,6 @@ class User(Player):
         returns card -> Card
                 trump color -> string
         """
-        # will move printing cards and deck somewhere else later
         print(self.deck())
         available_trumps = self.trumps()
         cards_amount = self.deck().deck_len()
@@ -166,5 +163,3 @@ class User(Player):
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
         return card
-
-# move part of play 1 and 2 to other method
