@@ -19,7 +19,7 @@ class Bot(Player):
     def trump_points(self):
         """
         counts points that can be obtained from trumps
-        returns numer of points -> int
+        returns number of points -> int
         """
         return sum(TRUMP_POINTS[trump] for trump in self.trumps())
 
@@ -50,7 +50,7 @@ class Bot(Player):
         """
         takes min_points -> int
               did_pass -> int (bool)
-        estimates posible points
+        estimates possible points
         based on that chooses to pass or bid
         returns number of points -> int
         """

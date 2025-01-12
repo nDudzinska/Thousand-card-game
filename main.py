@@ -12,7 +12,7 @@ def main():
     print("\033[33m-------------\n1000 GAME\n-------------\033[00m\n")
     name = ''
     while (name == ''):
-        name = input("write your name:\n")
+        name = input("Enter your name:\n")
 
     player1 = User(name)
     player2 = Bot()
@@ -75,7 +75,7 @@ def main():
     print(f"\033[33m{game.player2().points()}\033[00m")
 
     while (True):
-        i = input("\nwrite 1 to play again 2 to exit:\n")
+        i = input("\nEnter 1 to play again 2 to exit:\n")
         if i == '1':
             break
         elif i == '2':

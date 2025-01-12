@@ -27,16 +27,16 @@ class User(Player):
         else:
             if points:
                 if points < 100:
-                    print(f'\033[31mto low number, min: {100 + addition}\033[00m')
+                    print(f'\033[31mtoo low number, min: {100 + addition}\033[00m')
                     return
                 elif points-addition < min_points:
-                    print(f'\033[31mto low number, min:{min(min_points + addition, self.max_bid_points())}\033[00m')
+                    print(f'\033[31mtoo low number, min:{min(min_points + addition, self.max_bid_points())}\033[00m')
                     return
                 elif points > self.max_bid_points():
                     print(f'\033[31mtoo high number, max:{self.max_bid_points()}\033[00m')
                     return
                 elif points % 10 != 0:
-                    print('\033[31mnumber must be devidable by 10\033[00m')
+                    print('\033[31mnumber must be dividable by 10\033[00m')
                     return
 
         self._bid_points = points
@@ -44,9 +44,9 @@ class User(Player):
 
     def bidding(self, min_points, did_pass):
         """
-        gets from player points that they want to bid
+        prompts the user to enter points they want to bid.
         checks if input is correct
-        returns bidded points -> int
+        returns bid points -> int
         """
         self._bid_points = None
         if min_points >= 100 and not did_pass:
@@ -77,7 +77,7 @@ class User(Player):
     def discard_card(self):
         """
         gets from player card that they want to discard
-        returns card index -> int
+        returns card index that player wants to discard -> int
         """
         amount = self.deck().deck_len()
         index = 0

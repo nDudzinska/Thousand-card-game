@@ -116,7 +116,7 @@ class Game:
 
     def bidding_txt(self, code):
         """
-        prompts for bigging
+        prompts for bidding
         """
         player = self.current_player()
         players_points = self.current_player().bid_points()
