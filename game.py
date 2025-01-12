@@ -182,30 +182,32 @@ class Game:
             card_idx = self.current_player().discard_card()
             self.current_player().deck().give_cards(1, self.discard_pile(), card_idx)
 
-    def play_cards(self):
-        # rozbić
+    def play_first_card(self):
         """
-        gets cards from players and displayes them
+        gets first card and set's up flags
+        changes current player
         """
         self._played_card1 = None
         self._played_card2 = None
 
-        self._played_card1, self._trump = self.current_player().get_first_card(self.trump(), self.discard_pile())
+        self._played_card1, self._trump = self.current_player().get_first_card(self.trump(),
+                                                                               self.discard_pile())
 
         self._color = self.played_card1().color()
         self._figure = self.played_card1().figure()
 
-        print("Table:")
-        print(self.played_card1())
-        time.sleep(1)
-
         self.change_current_player()
-        print(f"{self.current_player()}'s turn")
 
-        self._played_card2 = self.current_player().get_second_card(self.trump(), self.color(), self.figure(), self.discard_pile())
+    def play_second_card(self):
+        """
+        gets second card
+        """
+        self._played_card2 = self.current_player().get_second_card(self.trump(),
+                                                                   self.color(),
+                                                                   self.figure(),
+                                                                   self.discard_pile())
 
-        print("Table:")
-        print(Deck([self.played_card1(), self.played_card2()]))
+
 
     def trump_points_1(self):
         """
@@ -221,6 +223,7 @@ class Game:
             self.change_current_player()
             self.current_player()._points += points1 + points2
         self._won = self.current_player()
+        return self.won()
 
 
     def color_points_1(self):
@@ -237,6 +240,7 @@ class Game:
             self.change_current_player()
             self.current_player()._points += points1 + points2
         self._won = self.current_player()
+        return self.won()
 
     def color_points_2(self):
         """
@@ -252,9 +256,9 @@ class Game:
             self.change_current_player()
             self.current_player()._points += points1 + points2
         self._won = self.current_player()
+        return self.won()
 
     def points(self):
-        # add bidding points
         """
         counts points for each player based on cards they played
         returns player who won
@@ -263,26 +267,19 @@ class Game:
         trump_amount = 0
         color_amount = 0
 
-        if self.trump() is not None:
-            for card in cards:
-                if self.trump() == card.color():
-                    trump_amount += 1
-
-            if trump_amount == 2:
-                self.color_points_2()
-                return self.won()
-
-            elif trump_amount == 1:
-                self.trump_points_1()
-                return self.won()
-
         for card in cards:
             if self.color() == card.color():
                 color_amount += 1
+            if self.trump() == card.color():
+                trump_amount += 1
 
         if color_amount == 2:
             self.color_points_2()
+            return self.won()
         else:
-            self.color_points_1()
+            if trump_amount >= 0:
+                self.trump_points_1()
+                return self.won()
 
-        return self.won()
+            self.color_points_1()
+            return self.won()
