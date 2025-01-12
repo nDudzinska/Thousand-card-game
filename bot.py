@@ -110,7 +110,6 @@ class Bot(Player):
         self.deck().give_cards(1, discard_pile, card_index)
 
         if (card.color() in availible_trumps) and (card.figure() == "Queen" or card.figure() == "King"):
-            print(card)
             self._points += TRUMP_POINTS[card.color()]
             return card, card.color()
         else:
@@ -128,7 +127,6 @@ class Bot(Player):
         chooses best posible card to play
         returns card -> Card
         """
-        # add choosing trumps if it matches
         available_cards = self.deck().available_cards(color)
         trump_cards = Deck()
         i = 0
@@ -153,9 +151,3 @@ class Bot(Player):
         card_index = self.deck().deck().index(card)
         self.deck().give_cards(1, discard_pile, card_index)
         return card
-
-    # def evalueate_hand(self):
-    #     trumps = self.trumps()
-    #     trumps_points = sum(TRUMP_POINTS[color] for color in trumps)
-    #     high_cards_points = sum(POINTS[card.color()] for card in self.deck().deck() if card.color() in ["Ace", "Tens"])
-    #     return trumps_points + high_cards_points

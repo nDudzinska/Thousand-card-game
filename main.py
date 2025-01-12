@@ -9,6 +9,7 @@ from card import Card
 from deck import Deck
 
 def main(player1, player2):
+    os.system('clear')
     game = Game(player1, player2)
     game.prepare_game()
     game.sort_players_cards()
@@ -43,6 +44,12 @@ def main(player1, player2):
         print(game.player2().points())
         # time.sleep(2)
         # os.system('clear')
+    print(f"won game: {game.end_of_game_points()}")
+    print(f"points of: {game.player1()}")
+    print(game.player1().points())
+    print(f"points of: {game.player2()}")
+    print(game.player2().points())
+
     return
 
 

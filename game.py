@@ -283,3 +283,18 @@ class Game:
 
             self.color_points_1()
             return self.won()
+
+    def end_of_game_points(self):
+        won_bidding = self.won_bidding()
+
+        if won_bidding.bid_points() <= won_bidding.points():
+            won_bidding._points = won_bidding.bid_points()
+        else:
+            won_bidding._points = 0
+
+        if self.player1().points() >= self.player2().points():
+            won_game = self.player1()
+        else:
+            won_game = self.player2()
+
+        return won_game
