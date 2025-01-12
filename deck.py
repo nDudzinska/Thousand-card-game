@@ -100,15 +100,13 @@ class Deck:
         """
         returns card with highest value -> Card
         """
-        sorted_cards = sorted(self.deck(), key=lambda x: x.value(), reverse=True)
-        return sorted_cards[0]
+        return max(self.deck(), key=lambda x: x.value())
 
     def get_lowest_value(self):
         """
         returns card with lowest value -> Card
         """
-        sorted_cards = sorted(self.deck(), key=lambda x: x.value(), reverse=False)
-        return sorted_cards[0]
+        return min(self.deck(), key=lambda x: x.value())
 
     def __str__(self):
         """

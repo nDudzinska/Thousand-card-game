@@ -66,7 +66,7 @@ class User(Player):
 
     def choose_packet(self):
         """
-        gets from player which packet they chooses
+        gets from player index of packet they choose
         returns packet number -> int
         """
         packet = 0

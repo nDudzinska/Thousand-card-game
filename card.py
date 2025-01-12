@@ -1,5 +1,6 @@
 from constants import POINTS, TRUMP_POINTS, SYMBOL
 
+
 class Card:
     def __init__(self, color, figure):
         self._color = color
@@ -32,16 +33,10 @@ class Card:
         return TRUMP_POINTS[self.color()]
 
     def __eq__(self, value: object) -> bool:
-        if value.card() == self.card():
-            return True
-        else:
-            return False
+        return value.card() == self.card()
 
     def __eq__(self, value: tuple) -> bool:
-        if value == self.card():
-            return True
-        else:
-            return False
+        return value == self.card()
 
     def __str__(self):
         rows = ['\n', '\n', '\n', '\n', '\n', '\n']  # The text to display on each row.

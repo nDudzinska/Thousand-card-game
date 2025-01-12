@@ -1,9 +1,6 @@
 from deck import Deck
 from player import Player
 from random import choice
-import time
-
-from constants import FIGURES
 
 
 class Game:

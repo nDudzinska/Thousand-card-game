@@ -1,7 +1,7 @@
 from player import Player
 from deck import Deck
 from constants import TRUMP_POINTS, POINTS, COLORS
-from random import randint, choice
+from random import choice
 
 
 class Bot(Player):
@@ -14,22 +14,14 @@ class Bot(Player):
         counts cards in given color in deck
         returns number -> int
         """
-        i = 0
-        for card in self.deck().deck():
-            if card.color() == color:
-                i += 1
-        return i
+        return sum(1 for card in self.deck().deck() if card.color() == color)
 
     def trump_points(self):
         """
         counts points that can be obtained from trumps
         returns numer of points -> int
         """
-        points = 0
-        available_trumps = self.trumps()
-        for trump in available_trumps:
-            points += TRUMP_POINTS[trump]
-        return points
+        return sum(TRUMP_POINTS[trump] for trump in self.trumps())
 
     def possible_points(self):
         """
@@ -74,8 +66,6 @@ class Bot(Player):
                 self._bid_points = 1
             elif min_points >= points and did_pass:
                 self._bid_points = min_points
-            elif min_points == points:
-                self._bid_points = points
             else:
                 self._bid_points = points
         return self._bid_points
